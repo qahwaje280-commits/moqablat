@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التوجيه والإرشاد الطلابي - مدرسة ذكور مخيم عمان الإعدادية الأولى</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            background-color: white;
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: var(--shadow);
+        }
+        
+        .tab {
+            padding: 12px 30px;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .form-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-item input {
+            width: auto;
+            margin-left: 8px;
+        }
+        
+        .form-section {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+        }
+        
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-print {
+            background-color: #9b59b6;
+        }
+        
+        .btn-print:hover {
+            background-color: #8e44ad;
+        }
+        
+        .btn-edit {
+            background-color: #f39c12;
+        }
+        
+        .btn-edit:hover {
+            background-color: #e67e22;
+        }
+        
+        .btn-delete {
+            background-color: #e74c3c;
+        }
+        
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .signature-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .signature-box {
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+            text-align: center;
+        }
+        
+        .case-selector {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+        
+        .case-selector select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+        
+        .case-selector-group {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .auto-fill-notice {
+            background-color: #e8f4fc;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-right: 4px solid var(--primary-color);
+            font-size: 14px;
+            display: none;
+        }
+        
+        .interview-record {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            overflow-x: auto;
+        }
+        
+        .interview-record h3 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .record-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .record-table th, .record-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .record-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .record-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .delete-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        /* أنماط الطباعة العمودية الجديدة */
+        .print-version {
+            display: none;
+            background-color: white;
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .print-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 20px;
+        }
+        
+        .print-header h1 {
+            color: var(--dark-color);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .print-section {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .print-section-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ccc;
+            color: var(--primary-color);
+        }
+        
+        .print-row {
+            display: flex;
+            margin-bottom: 12px;
+            align-items: flex-start;
+        }
+        
+        .print-label {
+            font-weight: bold;
+            min-width: 200px;
+            text-align: left;
+            padding-left: 10px;
+        }
+        
+        .print-value {
+            flex: 1;
+            text-align: right;
+            border-bottom: 1px dotted #999;
+            padding-bottom: 5px;
+            min-height: 22px;
+        }
+        
+        .print-checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        
+        .print-checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .print-signatures {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            border-top: 1px solid #333;
+            padding-top: 30px;
+        }
+        
+        .print-signature {
+            text-align: center;
+            width: 30%;
+        }
+        
+        .print-signature-line {
+            border-top: 1px solid #333;
+            margin-top: 50px;
+            padding-top: 5px;
+        }
+        
+        /* أنماط الطباعة الأصلية */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            
+            .print-version, 
+            .print-version * {
+                visibility: visible;
+            }
+            
+            .print-version {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+                box-shadow: none;
+                border-radius: 0;
+                font-size: 14px;
+                line-height: 1.4;
+            }
+            
+            .tabs, 
+            .case-selector, 
+            footer, 
+            .form-actions,
+            .tab,
+            .interview-record,
+            .header-actions,
+            .form-container {
+                display: none !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+            
+            .tab {
+                border-radius: 0;
+                text-align: center;
+            }
+            
+            .tab:first-child {
+                border-top-left-radius: 10px;
+                border-top-right-radius: 10px;
+            }
+            
+            .tab:last-child {
+                border-bottom-left-radius: 10px;
+                border-bottom-right-radius: 10px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .record-table {
+                font-size: 0.8rem;
+            }
+            
+            .case-selector {
+                flex-direction: column;
+            }
+            
+            .case-selector-group {
+                min-width: 100%;
+            }
+            
+            .header-actions {
+                flex-direction: column;
+            }
+            
+            .print-row {
+                flex-direction: column;
+                margin-bottom: 15px;
+            }
+            
+            .print-label {
+                min-width: 100%;
+                margin-bottom: 5px;
+            }
+            
+            .print-value {
+                width: 100%;
+            }
+        }
+
+        /* أنماط إضافية للجلسات المتعددة */
+        .session-selector {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .session-selector select {
+            flex: 1;
+        }
+        
+        .session-info {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-right: 3px solid var(--primary-color);
+        }
+        
+        .student-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .option-actions {
+            display: flex;
+            gap: 5px;
+            margin-top: 5px;
+        }
+        
+        .option-btn {
+            padding: 3px 8px;
+            font-size: 12px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        
+        .edit-option {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .delete-option {
+            background-color: #e74c3c;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>نظام التوجيه والإرشاد الطلابي</h1>
+            <p class="subtitle">مدرسة ذكور مخيم عمان الإعدادية الأولى</p>
+        </header>
+        
+        <div class="header-actions">
+            <div class="case-selector-group">
+                <label for="student-select">اختر طالب:</label>
+                <select id="student-select">
+                    <option value="">-- اختر طالب --</option>
+                    <!-- سيتم تعبئة الخيارات ديناميكياً -->
+                </select>
+                <div class="student-actions">
+                    <button class="btn" id="add-new-student">إضافة طالب جديد</button>
+                    <button class="btn btn-delete" id="delete-student" style="display: none;">حذف الطالب</button>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-edit" id="edit-mode-toggle">تحرير</button>
+                <button class="btn btn-print" id="print-vertical">طباعة عمودية</button>
+            </div>
+        </div>
+        
+        <div class="session-selector" id="session-selector" style="display: none;">
+            <div class="case-selector-group">
+                <label for="session-select">اختر جلسة:</label>
+                <select id="session-select">
+                    <option value="">-- اختر جلسة --</option>
+                    <!-- سيتم تعبئة الخيارات ديناميكياً -->
+                </select>
+            </div>
+            <button class="btn" id="add-new-session">إضافة جلسة جديدة</button>
+        </div>
+        
+        <div class="session-info" id="session-info" style="display: none;">
+            <!-- سيتم عرض معلومات الجلسة هنا -->
+        </div>
+        
+        <div class="auto-fill-notice" id="auto-fill-notice">
+            تم تعبئة النموذج والعقد تلقائياً بناءً على الجلسة المختارة.
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="interview">نموذج المقابلة الفردية</div>
+            <div class="tab" data-tab="contract">نموذج العقد السلوكي</div>
+        </div>
+        
+        <div id="interview-form" class="form-container active">
+            <div class="form-section">
+                <h2 class="section-title">معلومات أساسية</h2>
+                <div class="form-group">
+                    <label for="student-name">اسم الطالب/ة</label>
+                    <input type="text" id="student-name" placeholder="أدخل اسم الطالب">
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div class="form-group">
+                        <label for="student-grade">الصف</label>
+                        <select id="student-grade">
+                            <option value="">اختر الصف</option>
+                            <option value="1">الأول</option>
+                            <option value="2">الثاني</option>
+                            <option value="3">الثالث</option>
+                            <option value="4">الرابع</option>
+                            <option value="5">الخامس</option>
+                            <option value="6">السادس</option>
+                            <option value="7">السابع</option>
+                            <option value="8">الثامن</option>
+                            <option value="9">التاسع</option>
+                            <option value="10">العاشر</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session-date">تاريخ الجلسة</label>
+                        <input type="date" id="session-date">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session-number">رقم الجلسة</label>
+                        <input type="number" id="session-number" placeholder="رقم الجلسة">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="session-type">نوع الجلسة</label>
+                    <select id="session-type">
+                        <option value="">اختر نوع الجلسة</option>
+                        <option value="initial">أولية</option>
+                        <option value="diagnostic">تشخيصية</option>
+                        <option value="guidance">إرشادية</option>
+                        <option value="therapeutic">علاجية</option>
+                        <option value="followup">متابعة</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">محاور المقابلة</h2>
+                
+                <div class="form-group">
+                    <label for="problem-perception">مدركات المشكلة كما يراها الطالب (وجهة نظره فيها)</label>
+                    <textarea id="problem-perception" placeholder="وصف المشكلة من وجهة نظر الطالب"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="session-goal">هدف الجلسة (كما تم التوافق عليه)</label>
+                    <textarea id="session-goal" placeholder="أهداف الجلسة المتفق عليها"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="session-progress">سير الجلسة (أبرز ما دار وموقف المسترشد منه)</label>
+                    <textarea id="session-progress" placeholder="تقرير عن سير الجلسة"></textarea>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">إجراءات المرشد/ة</h2>
+                
+                <div class="form-group">
+                    <label>مهارات غير لفظية</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skill1">
+                            <label for="skill1">تواصل بصري</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skill2">
+                            <label for="skill2">تعبيرات الوجه</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skill3">
+                            <label for="skill3">نبرة الصوت</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skill4">
+                            <label for="skill4">فترات الصمت</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skill5">
+                            <label for="skill5">الإصغاء</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>مهارات لفظية</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="verbal1">
+                            <label for="verbal1">إعادة صياغة</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="verbal2">
+                            <label for="verbal2">عكس المشاعر</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="verbal3">
+                            <label for="verbal3">تلخيص</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="verbal4">
+                            <label for="verbal4">توكيد وتشجيع</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="verbal5">
+                            <label for="verbal5">استخدام الأسئلة</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="counselor-actions">إجراءات وتدخلات إضافية</label>
+                    <textarea id="counselor-actions" placeholder="وصف الإجراءات الإضافية التي قام بها المرشد"></textarea>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">تقييم وتوصيات</h2>
+                
+                <div class="form-group">
+                    <label for="student-response">من الطالب (تفهمه، تعاونه، مقاومته...)</label>
+                    <textarea id="student-response" placeholder="وصف استجابة الطالب خلال الجلسة"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="student-concerns">أمور تقلق الطالب كما تم تحديدها</label>
+                    <textarea id="student-concerns" placeholder="القضايا والمخاوف التي تم تحديدها"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="student-achievements">ما حققه الطالب في الجلسة (استنتاجات، استبصار، قرار...)</label>
+                    <textarea id="student-achievements" placeholder="الإنجازات والاستبصارات التي حققها الطالب"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="follow-up">ما يستوجب المتابعة</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="follow1">
+                            <label for="follow1">مع الطالب</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="follow2">
+                            <label for="follow2">مع المعلمين</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="follow3">
+                            <label for="follow3">مع الأهل</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="follow4">
+                            <label for="follow4">مع طلبة آخرين</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="follow5">
+                            <label for="follow5">مع جهات أخرى</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="referral">الإحالة (داخلية/ خارجية؟ لمن؟)</label>
+                    <textarea id="referral" placeholder="تفاصيل الإحالة إن وجدت"></textarea>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button class="btn btn-accent" id="clear-interview">مسح النموذج</button>
+                <button class="btn btn-secondary" id="preview-interview">معاينة</button>
+                <button class="btn btn-print" id="print-interview">طباعة</button>
+                <button class="btn" id="save-interview">حفظ النموذج</button>
+            </div>
+        </div>
+        
+        <div id="contract-form" class="form-container">
+            <div class="form-section">
+                <h2 class="section-title">معلومات العقد السلوكي</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div class="form-group">
+                        <label for="contract-student-name">اسم الطالب</label>
+                        <input type="text" id="contract-student-name" placeholder="أدخل اسم الطالب">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contract-school-name">اسم المدرسة</label>
+                        <input type="text" id="contract-school-name" value="مدرسة ذكور مخيم عمان الإعدادية الأولى" readonly>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div class="form-group">
+                        <label for="contract-grade">الصف</label>
+                        <select id="contract-grade">
+                            <option value="">اختر الصف</option>
+                            <option value="1">الأول</option>
+                            <option value="2">الثاني</option>
+                            <option value="3">الثالث</option>
+                            <option value="4">الرابع</option>
+                            <option value="5">الخامس</option>
+                            <option value="6">السادس</option>
+                            <option value="7">السابع</option>
+                            <option value="8">الثامن</option>
+                            <option value="9">التاسع</option>
+                            <option value="10">العاشر</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contract-date">التاريخ</label>
+                        <input type="date" id="contract-date">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">تفاصيل العقد</h2>
+                
+                <div class="form-group">
+                    <label for="target-behavior">السلوك المستهدف</label>
+                    <textarea id="target-behavior" placeholder="ألتزم أنا الطالب/ة ......... بأن أقوم بالسلوك الآتي:"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contract-conditions">شروط العقد</label>
+                    <textarea id="contract-conditions" placeholder="*يجب أن يتم السلوك المطلوب بمعدل (.....) مرات يوميًا/أسبوعيًا."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>تتم متابعة السلوك وتسجيله من خلال</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="monitor1">
+                            <label for="monitor1">المعلم/ة</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="monitor2">
+                            <label for="monitor2">المرشد/ة</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="monitor3">
+                            <label for="monitor3">ولي الأمر</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">المعززات والنتائج</h2>
+                
+                <div class="form-group">
+                    <label for="rewards">المعززات (المكافآت): إذا التزم الطالب/ة بتنفيذ السلوك المطلوب، فإنه يحصل على</label>
+                    <textarea id="rewards" placeholder="وصف المكافآت والمعززات"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="consequences">النتائج في حال عدم الالتزام</label>
+                    <textarea id="consequences" placeholder="إذا لم يلتزم الطالب/ة بتنفيذ السلوك المطلوب، فإنه سيتعرض للإجراء التالي:"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contract-duration">مدة العقد</label>
+                    <input type="text" id="contract-duration" placeholder="مثال: أسبوعين، شهر...">
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div class="form-group">
+                        <label for="start-date">من تاريخ</label>
+                        <input type="date" id="start-date">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="end-date">إلى تاريخ</label>
+                        <input type="date" id="end-date">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">التوقيعات</h2>
+                
+                <div class="signature-section">
+                    <div class="signature-box">
+                        <label for="student-signature">توقيع الطالب/ة</label>
+                        <input type="text" id="student-signature" placeholder="التوقيع">
+                    </div>
+                    
+                    <div class="signature-box">
+                        <label for="counselor-signature">توقيع المعلم/المرشد</label>
+                        <input type="text" id="counselor-signature" placeholder="التوقيع">
+                    </div>
+                    
+                    <div class="signature-box">
+                        <label for="parent-signature">توقيع ولي الأمر</label>
+                        <input type="text" id="parent-signature" placeholder="التوقيع">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button class="btn btn-accent" id="clear-contract">مسح العقد</button>
+                <button class="btn btn-secondary" id="preview-contract">معاينة</button>
+                <button class="btn btn-print" id="print-contract">طباعة</button>
+                <button class="btn" id="save-contract">حفظ العقد</button>
+            </div>
+        </div>
+        
+        <!-- النسخة المعدة للطباعة العمودية -->
+        <div id="print-version" class="print-version">
+            <div class="print-header">
+                <h1>نظام التوجيه والإرشاد الطلابي</h1>
+                <p>مدرسة ذكور مخيم عمان الإعدادية الأولى</p>
+            </div>
+            
+            <div class="print-section">
+                <div class="print-section-title">معلومات أساسية</div>
+                <div class="print-row">
+                    <div class="print-label">اسم الطالب/ة:</div>
+                    <div class="print-value" id="print-student-name"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">الصف:</div>
+                    <div class="print-value" id="print-grade"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">تاريخ الجلسة:</div>
+                    <div class="print-value" id="print-session-date"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">رقم الجلسة:</div>
+                    <div class="print-value" id="print-session-number"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">نوع الجلسة:</div>
+                    <div class="print-value" id="print-session-type"></div>
+                </div>
+            </div>
+            
+            <div class="print-section">
+                <div class="print-section-title">محاور المقابلة</div>
+                <div class="print-row">
+                    <div class="print-label">مدركات المشكلة:</div>
+                    <div class="print-value" id="print-problem-perception"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">هدف الجلسة:</div>
+                    <div class="print-value" id="print-session-goal"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">سير الجلسة:</div>
+                    <div class="print-value" id="print-session-progress"></div>
+                </div>
+            </div>
+            
+            <div class="print-section">
+                <div class="print-section-title">إجراءات المرشد/ة</div>
+                <div class="print-row">
+                    <div class="print-label">مهارات غير لفظية:</div>
+                    <div class="print-value" id="print-nonverbal-skills"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">مهارات لفظية:</div>
+                    <div class="print-value" id="print-verbal-skills"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">إجراءات وتدخلات إضافية:</div>
+                    <div class="print-value" id="print-counselor-actions"></div>
+                </div>
+            </div>
+            
+            <div class="print-section">
+                <div class="print-section-title">تقييم وتوصيات</div>
+                <div class="print-row">
+                    <div class="print-label">استجابة الطالب:</div>
+                    <div class="print-value" id="print-student-response"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">أمور تقلق الطالب:</div>
+                    <div class="print-value" id="print-student-concerns"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">ما حققه الطالب:</div>
+                    <div class="print-value" id="print-student-achievements"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">ما يستوجب المتابعة:</div>
+                    <div class="print-value" id="print-follow-up"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">الإحالة:</div>
+                    <div class="print-value" id="print-referral"></div>
+                </div>
+            </div>
+            
+            <div class="print-section">
+                <div class="print-section-title">العقد السلوكي</div>
+                <div class="print-row">
+                    <div class="print-label">السلوك المستهدف:</div>
+                    <div class="print-value" id="print-target-behavior"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">شروط العقد:</div>
+                    <div class="print-value" id="print-contract-conditions"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">المعززات (المكافآت):</div>
+                    <div class="print-value" id="print-rewards"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">النتائج في حال عدم الالتزام:</div>
+                    <div class="print-value" id="print-consequences"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">مدة العقد:</div>
+                    <div class="print-value" id="print-contract-duration"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">من تاريخ:</div>
+                    <div class="print-value" id="print-start-date"></div>
+                </div>
+                <div class="print-row">
+                    <div class="print-label">إلى تاريخ:</div>
+                    <div class="print-value" id="print-end-date"></div>
+                </div>
+            </div>
+            
+            <div class="print-signatures">
+                <div class="print-signature">
+                    <div>توقيع الطالب/ة</div>
+                    <div class="print-signature-line"></div>
+                </div>
+                <div class="print-signature">
+                    <div>توقيع المعلم/المرشد</div>
+                    <div class="print-signature-line"></div>
+                </div>
+                <div class="print-signature">
+                    <div>توقيع ولي الأمر</div>
+                    <div class="print-signature-line"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- سجل المقابلات الفردية -->
+        <div class="interview-record">
+            <h3>سجل المقابلات الفردية 2024/2025</h3>
+            <table class="record-table">
+                <thead>
+                    <tr>
+                        <th>الإجراءات</th>
+                        <th>المتابعة</th>
+                        <th>سير المقابلة والإجراء الإرشادي</th>
+                        <th>مصدر الإحالة</th>
+                        <th>نوع المقابلة</th>
+                        <th>تاريخ المقابلة</th>
+                        <th>الصف/الشعبة</th>
+                        <th>اسم الطالب/ة</th>
+                        <th>الرقم</th>
+                    </tr>
+                </thead>
+                <tbody id="case-records">
+                    <!-- سيتم تعبئة السجلات ديناميكياً -->
+                </tbody>
+            </table>
+        </div>
+        
+        <footer>
+            <p>نظام التوجيه والإرشاد الطلابي - مدرسة ذكور مخيم عمان الإعدادية الأولى © 2025</p>
+        </footer>
+    </div>
+
+    <!-- نموذج إضافة طالب جديد -->
+    <div id="add-student-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 10px; width: 90%; max-width: 600px;">
+            <h2 style="margin-bottom: 20px;">إضافة طالب جديد</h2>
+            <div class="form-group">
+                <label for="new-student-name">اسم الطالب</label>
+                <input type="text" id="new-student-name" placeholder="أدخل اسم الطالب">
+            </div>
+            <div class="form-group">
+                <label for="new-student-grade">الصف</label>
+                <select id="new-student-grade">
+                    <option value="">اختر الصف</option>
+                    <option value="1">الأول</option>
+                    <option value="2">الثاني</option>
+                    <option value="3">الثالث</option>
+                    <option value="4">الرابع</option>
+                    <option value="5">الخامس</option>
+                    <option value="6">السادس</option>
+                    <option value="7">السابع</option>
+                    <option value="8">الثامن</option>
+                    <option value="9">التاسع</option>
+                    <option value="10">العاشر</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="new-student-description">وصف عام</label>
+                <textarea id="new-student-description" rows="3" placeholder="أدخل وصفاً مختصراً للطالب"></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn" id="confirm-add-student">إضافة</button>
+                <button class="btn btn-accent" id="cancel-add-student">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة جلسة جديدة -->
+    <div id="add-session-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 10px; width: 90%; max-width: 600px;">
+            <h2 style="margin-bottom: 20px;">إضافة جلسة جديدة</h2>
+            <div class="form-group">
+                <label for="new-session-name">اسم الجلسة</label>
+                <input type="text" id="new-session-name" placeholder="مثال: الجلسة الأولى - إدارة الغضب">
+            </div>
+            <div class="form-group">
+                <label for="new-session-date">تاريخ الجلسة</label>
+                <input type="date" id="new-session-date">
+            </div>
+            <div class="form-group">
+                <label for="new-session-type">نوع الجلسة</label>
+                <select id="new-session-type">
+                    <option value="">اختر نوع الجلسة</option>
+                    <option value="initial">أولية</option>
+                    <option value="diagnostic">تشخيصية</option>
+                    <option value="guidance">إرشادية</option>
+                    <option value="therapeutic">علاجية</option>
+                    <option value="followup">متابعة</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="new-session-description">وصف مختصر للجلسة</label>
+                <textarea id="new-session-description" rows="3" placeholder="أدخل وصفاً مختصراً للجلسة"></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn" id="confirm-add-session">إضافة</button>
+                <button class="btn btn-accent" id="cancel-add-session">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج تحرير طالب -->
+    <div id="edit-student-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 10px; width: 90%; max-width: 600px;">
+            <h2 style="margin-bottom: 20px;">تحرير بيانات الطالب</h2>
+            <div class="form-group">
+                <label for="edit-student-name">اسم الطالب</label>
+                <input type="text" id="edit-student-name" placeholder="اسم الطالب">
+            </div>
+            <div class="form-group">
+                <label for="edit-student-grade">الصف</label>
+                <select id="edit-student-grade">
+                    <option value="">اختر الصف</option>
+                    <option value="1">الأول</option>
+                    <option value="2">الثاني</option>
+                    <option value="3">الثالث</option>
+                    <option value="4">الرابع</option>
+                    <option value="5">الخامس</option>
+                    <option value="6">السادس</option>
+                    <option value="7">السابع</option>
+                    <option value="8">الثامن</option>
+                    <option value="9">التاسع</option>
+                    <option value="10">العاشر</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="edit-student-description">وصف عام</label>
+                <textarea id="edit-student-description" rows="3" placeholder="أدخل وصفاً مختصراً للطالب"></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn" id="confirm-edit-student">حفظ التعديلات</button>
+                <button class="btn btn-accent" id="cancel-edit-student">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // دالة لتحميل البيانات من localStorage
+        function loadDataFromStorage() {
+            const storedStudents = localStorage.getItem('studentGuidanceStudents');
+            if (storedStudents) {
+                return JSON.parse(storedStudents);
+            }
+            // إذا لم تكن هناك بيانات محفوظة، نعيد البيانات الافتراضية
+            return {
+                student1: {
+                    studentName: "محمد التاسع",
+                    grade: "8",
+                    description: "طالب يعاني من صعوبة في إدارة الغضب",
+                    sessions: {
+                        session1: {
+                            sessionName: "الجلسة الأولى - إدارة الغضب",
+                            sessionDate: "2025-09-05",
+                            sessionType: "علاجية",
+                            sessionNumber: "1",
+                            problemPerception: "يواجه الطالب صعوبة في السيطرة على غضبه، خاصة عند التعامل مع زملائه.",
+                            sessionGoal: "تعلم تقنيات إدارة الغضب والتحكم في الانفعالات.",
+                            sessionProgress: "تم تدريب الطالب على تقنيات التنفس العميق والعد التنازلي. ناقشنا المواقف التي تثير غضبه وكيفية التعامل معها.",
+                            counselorActions: "استخدام تقنيات العلاج السلوكي المعرفي، تمارين الاسترخاء، تدريب على حل المشكلات.",
+                            studentResponse: "أظهر الطالب تعاوناً وتفاعلاً إيجابياً مع التقنيات المقدمة.",
+                            studentConcerns: "الخوف من عدم القدرة على التحكم في الغضب في المستقبل.",
+                            studentAchievements: "تعلم ثلاث تقنيات للسيطرة على الغضب. وافق على تطبيقها في المواقف الحقيقية.",
+                            followUp: ["مع الطالب", "مع المعلمين"],
+                            referral: "",
+                            targetBehavior: "السيطرة على الغضب واستخدام تقنيات إدارة الغضب عند الحاجة.",
+                            contractConditions: "تطبيق تقنيات إدارة الغضب في 80% من المواقف المثيرة للغضب.",
+                            rewards: "شهادة 'طالب هادئ'، وقت إضافي للأنشطة المحببة.",
+                            consequences: "متابعة إضافية مع المرشد، إبلاغ ولي الأمر.",
+                            contractDuration: "4 أسابيع",
+                            startDate: "2025-09-05",
+                            endDate: "2025-10-03"
+                        }
+                    }
+                },
+                student2: {
+                    studentName: "ماهر رمضان",
+                    grade: "8",
+                    description: "طالب يعاني من ضعف الدافعية الدراسية",
+                    sessions: {
+                        session1: {
+                            sessionName: "الجلسة الأولى - تحسين الدافعية",
+                            sessionDate: "2025-09-12",
+                            sessionType: "إرشادية",
+                            sessionNumber: "1",
+                            problemPerception: "يعاني الطالب من ضعف الدافعية الدراسية وعدم الاهتمام بالتحصيل العلمي.",
+                            sessionGoal: "تحسين الدافعية الدراسية وزيادة الاهتمام بالتحصيل العلمي.",
+                            sessionProgress: "تم تحديد أسباب ضعف الدافعية. ناقشنا أهمية التعليم وكيفية ربطه بأهداف الطالب المستقبلية.",
+                            counselorActions: "تقديم استراتيجيات لزيادة الدافعية، تحديد الأهداف، تعزيز الإنجازات الصغيرة.",
+                            studentResponse: "أبدى اهتماماً بتحسين أدائه ووضع أهداف واقعية.",
+                            studentConcerns: "الشعور بعدم القدرة على تحقيق النجاح الأكاديمي.",
+                            studentAchievements: "وضع ثلاثة أهداف دراسية قابلة للتحقيق. تعلم استراتيجيات لزيادة الدافعية.",
+                            followUp: ["مع الطالب", "مع المعلمين"],
+                            referral: "",
+                            targetBehavior: "الالتزام بالدراسة وتحسين الأداء الأكاديمي.",
+                            contractConditions: "إكمال 90% من الواجبات المدرسية في وقتها.",
+                            rewards: "شهادة 'طالب مجتهد'، أنشطة ترفيهية إضافية.",
+                            consequences: "متابعة إضافية مع المرشد، إبلاغ ولي الأمر.",
+                            contractDuration: "4 أسابيع",
+                            startDate: "2025-09-12",
+                            endDate: "2025-10-10"
+                        }
+                    }
+                }
+            };
+        }
+
+        // دالة لحفظ البيانات في localStorage
+        function saveDataToStorage(studentsData) {
+            localStorage.setItem('studentGuidanceStudents', JSON.stringify(studentsData));
+        }
+
+        // بيانات الطلاب والجلسات - يتم تحميلها من localStorage
+        let students = loadDataFromStorage();
+
+        // حالة التحرير
+        let editMode = false;
+        let editingStudentId = null;
+        let currentStudentId = null;
+        let currentSessionId = null;
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            // تعبئة قائمة الطلاب
+            populateStudentSelect();
+            
+            // تعبئة سجل المقابلات
+            populateCaseRecords();
+            
+            // تبديل النماذج
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // إزالة النشاط من جميع الألسنة
+                    document.querySelectorAll('.tab').forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    
+                    // إضافة النشاط للسان المحدد
+                    tab.classList.add('active');
+                    
+                    // إخفاء جميع النماذج
+                    document.querySelectorAll('.form-container').forEach(form => {
+                        form.classList.remove('active');
+                    });
+                    
+                    // إظهار النموذج المحدد
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(`${tabId}-form`).classList.add('active');
+                });
+            });
+
+            // تعبئة بيانات الطالب المحدد
+            document.getElementById('student-select').addEventListener('change', function() {
+                currentStudentId = this.value;
+                if (currentStudentId) {
+                    document.getElementById('session-selector').style.display = 'flex';
+                    document.getElementById('delete-student').style.display = 'inline-block';
+                    populateSessionSelect(currentStudentId);
+                    
+                    // تعبئة معلومات الطالب
+                    const student = students[currentStudentId];
+                    document.getElementById('session-info').innerHTML = `
+                        <strong>الطالب:</strong> ${student.studentName} | 
+                        <strong>الصف:</strong> ${getGradeName(student.grade)} | 
+                        <strong>الوصف:</strong> ${student.description}
+                    `;
+                    document.getElementById('session-info').style.display = 'block';
+                } else {
+                    document.getElementById('session-selector').style.display = 'none';
+                    document.getElementById('delete-student').style.display = 'none';
+                    document.getElementById('session-info').style.display = 'none';
+                }
+            });
+            
+            // تعبئة بيانات الجلسة المحددة
+            document.getElementById('session-select').addEventListener('change', function() {
+                currentSessionId = this.value;
+                if (currentStudentId && currentSessionId) {
+                    const session = students[currentStudentId].sessions[currentSessionId];
+                    fillFormWithSessionData(session);
+                    
+                    // إظهار إشعار التعبئة التلقائية
+                    document.getElementById('auto-fill-notice').style.display = 'block';
+                    
+                    // إضافة الجلسة إلى السجل إذا لم تكن موجودة
+                    if (!isSessionInRecord(currentStudentId, currentSessionId)) {
+                        addSessionToRecord(currentStudentId, currentSessionId);
+                    }
+                } else {
+                    document.getElementById('auto-fill-notice').style.display = 'none';
+                }
+            });
+            
+            // إضافة طالب جديد
+            document.getElementById('add-new-student').addEventListener('click', function() {
+                document.getElementById('add-student-modal').style.display = 'block';
+            });
+            
+            document.getElementById('confirm-add-student').addEventListener('click', function() {
+                const studentName = document.getElementById('new-student-name').value;
+                const grade = document.getElementById('new-student-grade').value;
+                const description = document.getElementById('new-student-description').value;
+                
+                if (!studentName || !grade) {
+                    alert('يرجى ملء جميع الحقول المطلوبة');
+                    return;
+                }
+                
+                // إنشاء معرف جديد للطالب
+                const studentId = 'student' + (Object.keys(students).length + 1);
+                
+                // إضافة الطالب الجديد إلى قاعدة البيانات
+                students[studentId] = {
+                    studentName: studentName,
+                    grade: grade,
+                    description: description,
+                    sessions: {}
+                };
+                
+                // حفظ البيانات في localStorage
+                saveDataToStorage(students);
+                
+                // إضافة الخيار الجديد إلى القائمة المنسدلة
+                const select = document.getElementById('student-select');
+                const option = document.createElement('option');
+                option.value = studentId;
+                option.textContent = studentName + ' - ' + getGradeName(grade);
+                select.appendChild(option);
+                
+                // إغلاق النافذة المنبثقة
+                document.getElementById('add-student-modal').style.display = 'none';
+                
+                // إعادة تعيين الحقول
+                document.getElementById('new-student-name').value = '';
+                document.getElementById('new-student-grade').value = '';
+                document.getElementById('new-student-description').value = '';
+                
+                alert('تم إضافة الطالب الجديد بنجاح');
+            });
+            
+            document.getElementById('cancel-add-student').addEventListener('click', function() {
+                document.getElementById('add-student-modal').style.display = 'none';
+                
+                // إعادة تعيين الحقول
+                document.getElementById('new-student-name').value = '';
+                document.getElementById('new-student-grade').value = '';
+                document.getElementById('new-student-description').value = '';
+            });
+            
+            // حذف طالب
+            document.getElementById('delete-student').addEventListener('click', function() {
+                if (!currentStudentId) {
+                    alert('يرجى اختيار طالب أولاً');
+                    return;
+                }
+                
+                const studentName = students[currentStudentId].studentName;
+                if (confirm(`هل أنت متأكد من رغبتك في حذف الطالب "${studentName}" وجميع جلساته؟`)) {
+                    deleteStudent(currentStudentId);
+                }
+            });
+            
+            // إضافة جلسة جديدة
+            document.getElementById('add-new-session').addEventListener('click', function() {
+                if (!currentStudentId) {
+                    alert('يرجى اختيار طالب أولاً');
+                    return;
+                }
+                document.getElementById('add-session-modal').style.display = 'block';
+            });
+            
+            document.getElementById('confirm-add-session').addEventListener('click', function() {
+                const sessionName = document.getElementById('new-session-name').value;
+                const sessionDate = document.getElementById('new-session-date').value;
+                const sessionType = document.getElementById('new-session-type').value;
+                const description = document.getElementById('new-session-description').value;
+                
+                if (!sessionName || !sessionDate || !sessionType) {
+                    alert('يرجى ملء جميع الحقول المطلوبة');
+                    return;
+                }
+                
+                // إنشاء معرف جديد للجلسة
+                const sessionId = 'session' + (Object.keys(students[currentStudentId].sessions).length + 1);
+                
+                // إضافة الجلسة الجديدة إلى قاعدة البيانات
+                students[currentStudentId].sessions[sessionId] = {
+                    sessionName: sessionName,
+                    sessionDate: sessionDate,
+                    sessionType: sessionType,
+                    sessionNumber: Object.keys(students[currentStudentId].sessions).length + 1,
+                    problemPerception: description,
+                    sessionGoal: "سيتم تحديده في الجلسة",
+                    sessionProgress: "لم تبدأ الجلسة بعد",
+                    counselorActions: "",
+                    studentResponse: "",
+                    studentConcerns: "",
+                    studentAchievements: "",
+                    followUp: ["مع الطالب"],
+                    referral: "",
+                    targetBehavior: "سيتم تحديده في الجلسة",
+                    contractConditions: "سيتم تحديده في الجلسة",
+                    rewards: "",
+                    consequences: "",
+                    contractDuration: "",
+                    startDate: "",
+                    endDate: ""
+                };
+                
+                // حفظ البيانات في localStorage
+                saveDataToStorage(students);
+                
+                // إضافة الخيار الجديد إلى القائمة المنسدلة
+                const select = document.getElementById('session-select');
+                const option = document.createElement('option');
+                option.value = sessionId;
+                option.textContent = sessionName;
+                select.appendChild(option);
+                
+                // إغلاق النافذة المنبثقة
+                document.getElementById('add-session-modal').style.display = 'none';
+                
+                // إعادة تعيين الحقول
+                document.getElementById('new-session-name').value = '';
+                document.getElementById('new-session-date').value = '';
+                document.getElementById('new-session-type').value = '';
+                document.getElementById('new-session-description').value = '';
+                
+                alert('تم إضافة الجلسة الجديدة بنجاح');
+            });
+            
+            document.getElementById('cancel-add-session').addEventListener('click', function() {
+                document.getElementById('add-session-modal').style.display = 'none';
+                
+                // إعادة تعيين الحقول
+                document.getElementById('new-session-name').value = '';
+                document.getElementById('new-session-date').value = '';
+                document.getElementById('new-session-type').value = '';
+                document.getElementById('new-session-description').value = '';
+            });
+            
+            // تبديل وضع التحرير
+            document.getElementById('edit-mode-toggle').addEventListener('click', function() {
+                editMode = !editMode;
+                this.textContent = editMode ? 'إنهاء التحرير' : 'تحرير';
+                this.classList.toggle('btn-accent', editMode);
+                
+                // إظهار/إخفاء أزرار الحذف
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.style.display = editMode ? 'inline-block' : 'none';
+                });
+                
+                // إضافة/إزالة أزرار التحرير في القائمة المنسدلة
+                toggleEditButtons();
+            });
+            
+            // حذف جلسة
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('delete-btn')) {
+                    const studentId = e.target.getAttribute('data-student-id');
+                    const sessionId = e.target.getAttribute('data-session-id');
+                    if (confirm('هل أنت متأكد من رغبتك في حذف هذه الجلسة؟')) {
+                        deleteSession(studentId, sessionId);
+                    }
+                }
+                
+                if (e.target.classList.contains('edit-student-btn')) {
+                    const studentId = e.target.getAttribute('data-student-id');
+                    openEditStudentModal(studentId);
+                }
+                
+                if (e.target.classList.contains('delete-student-btn')) {
+                    const studentId = e.target.getAttribute('data-student-id');
+                    const studentName = students[studentId].studentName;
+                    if (confirm(`هل أنت متأكد من رغبتك في حذف الطالب "${studentName}" وجميع جلساته؟`)) {
+                        deleteStudent(studentId);
+                    }
+                }
+            });
+            
+            // تأكيد تحرير الطالب
+            document.getElementById('confirm-edit-student').addEventListener('click', function() {
+                if (!editingStudentId) return;
+                
+                const studentName = document.getElementById('edit-student-name').value;
+                const grade = document.getElementById('edit-student-grade').value;
+                const description = document.getElementById('edit-student-description').value;
+                
+                if (!studentName || !grade) {
+                    alert('يرجى ملء جميع الحقول المطلوبة');
+                    return;
+                }
+                
+                // تحديث بيانات الطالب
+                students[editingStudentId].studentName = studentName;
+                students[editingStudentId].grade = grade;
+                students[editingStudentId].description = description;
+                
+                // حفظ البيانات في localStorage
+                saveDataToStorage(students);
+                
+                // تحديث القائمة المنسدلة
+                const select = document.getElementById('student-select');
+                const option = select.querySelector(`option[value="${editingStudentId}"]`);
+                if (option) {
+                    option.textContent = studentName + ' - ' + getGradeName(grade);
+                }
+                
+                // تحديث السجل
+                updateStudentRecord(editingStudentId);
+                
+                // إغلاق النافذة المنبثقة
+                document.getElementById('edit-student-modal').style.display = 'none';
+                
+                alert('تم تحديث بيانات الطالب بنجاح');
+            });
+            
+            document.getElementById('cancel-edit-student').addEventListener('click', function() {
+                document.getElementById('edit-student-modal').style.display = 'none';
+                editingStudentId = null;
+            });
+            
+            // الطباعة العمودية
+            document.getElementById('print-vertical').addEventListener('click', function() {
+                // جمع البيانات من النماذج
+                const studentName = document.getElementById('student-name').value || document.getElementById('contract-student-name').value;
+                const grade = document.getElementById('student-grade').value || document.getElementById('contract-grade').value;
+                const sessionDate = document.getElementById('session-date').value;
+                const sessionNumber = document.getElementById('session-number').value;
+                const sessionType = document.getElementById('session-type').value;
+                const problemPerception = document.getElementById('problem-perception').value;
+                const sessionGoal = document.getElementById('session-goal').value;
+                const sessionProgress = document.getElementById('session-progress').value;
+                const counselorActions = document.getElementById('counselor-actions').value;
+                const studentResponse = document.getElementById('student-response').value;
+                const studentConcerns = document.getElementById('student-concerns').value;
+                const studentAchievements = document.getElementById('student-achievements').value;
+                const referral = document.getElementById('referral').value;
+                const targetBehavior = document.getElementById('target-behavior').value;
+                const contractConditions = document.getElementById('contract-conditions').value;
+                const rewards = document.getElementById('rewards').value;
+                const consequences = document.getElementById('consequences').value;
+                const contractDuration = document.getElementById('contract-duration').value;
+                const startDate = document.getElementById('start-date').value;
+                const endDate = document.getElementById('end-date').value;
+                
+                // جمع المهارات غير اللفظية
+                const nonverbalSkills = [];
+                if (document.getElementById('skill1').checked) nonverbalSkills.push('تواصل بصري');
+                if (document.getElementById('skill2').checked) nonverbalSkills.push('تعبيرات الوجه');
+                if (document.getElementById('skill3').checked) nonverbalSkills.push('نبرة الصوت');
+                if (document.getElementById('skill4').checked) nonverbalSkills.push('فترات الصمت');
+                if (document.getElementById('skill5').checked) nonverbalSkills.push('الإصغاء');
+                
+                // جمع المهارات اللفظية
+                const verbalSkills = [];
+                if (document.getElementById('verbal1').checked) verbalSkills.push('إعادة صياغة');
+                if (document.getElementById('verbal2').checked) verbalSkills.push('عكس المشاعر');
+                if (document.getElementById('verbal3').checked) verbalSkills.push('تلخيص');
+                if (document.getElementById('verbal4').checked) verbalSkills.push('توكيد وتشجيع');
+                if (document.getElementById('verbal5').checked) verbalSkills.push('استخدام الأسئلة');
+                
+                // جمع المتابعة
+                const followUp = [];
+                if (document.getElementById('follow1').checked) followUp.push('مع الطالب');
+                if (document.getElementById('follow2').checked) followUp.push('مع المعلمين');
+                if (document.getElementById('follow3').checked) followUp.push('مع الأهل');
+                if (document.getElementById('follow4').checked) followUp.push('مع طلبة آخرين');
+                if (document.getElementById('follow5').checked) followUp.push('مع جهات أخرى');
+                
+                // تعبئة النسخة المطبوعة
+                document.getElementById('print-student-name').textContent = studentName || 'غير محدد';
+                document.getElementById('print-grade').textContent = getGradeName(grade) || 'غير محدد';
+                document.getElementById('print-session-date').textContent = sessionDate || 'غير محدد';
+                document.getElementById('print-session-number').textContent = sessionNumber || 'غير محدد';
+                document.getElementById('print-session-type').textContent = sessionType || 'غير محدد';
+                document.getElementById('print-problem-perception').textContent = problemPerception || 'غير محدد';
+                document.getElementById('print-session-goal').textContent = sessionGoal || 'غير محدد';
+                document.getElementById('print-session-progress').textContent = sessionProgress || 'غير محدد';
+                document.getElementById('print-counselor-actions').textContent = counselorActions || 'غير محدد';
+                document.getElementById('print-student-response').textContent = studentResponse || 'غير محدد';
+                document.getElementById('print-student-concerns').textContent = studentConcerns || 'غير محدد';
+                document.getElementById('print-student-achievements').textContent = studentAchievements || 'غير محدد';
+                document.getElementById('print-referral').textContent = referral || 'غير محدد';
+                document.getElementById('print-target-behavior').textContent = targetBehavior || 'غير محدد';
+                document.getElementById('print-contract-conditions').textContent = contractConditions || 'غير محدد';
+                document.getElementById('print-rewards').textContent = rewards || 'غير محدد';
+                document.getElementById('print-consequences').textContent = consequences || 'غير محدد';
+                document.getElementById('print-contract-duration').textContent = contractDuration || 'غير محدد';
+                document.getElementById('print-start-date').textContent = startDate || 'غير محدد';
+                document.getElementById('print-end-date').textContent = endDate || 'غير محدد';
+                document.getElementById('print-nonverbal-skills').textContent = nonverbalSkills.join('، ') || 'غير محدد';
+                document.getElementById('print-verbal-skills').textContent = verbalSkills.join('، ') || 'غير محدد';
+                document.getElementById('print-follow-up').textContent = followUp.join('، ') || 'غير محدد';
+                
+                // إظهار النسخة المطبوعة وإخفاء الباقي
+                document.getElementById('print-version').style.display = 'block';
+                
+                // طباعة الصفحة
+                window.print();
+                
+                // إخفاء النسخة المطبوعة بعد الطباعة
+                setTimeout(() => {
+                    document.getElementById('print-version').style.display = 'none';
+                }, 500);
+            });
+            
+            // تعيين التاريخ الحالي كقيمة افتراضية
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('session-date').value = today;
+            document.getElementById('contract-date').value = today;
+            document.getElementById('new-session-date').value = today;
+            
+            // إضافة تأثيرات تفاعلية للأزرار
+            document.querySelectorAll('.btn').forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // مسح النماذج
+            document.getElementById('clear-interview').addEventListener('click', function() {
+                if(confirm('هل أنت متأكد من مسح نموذج المقابلة؟')) {
+                    document.getElementById('interview-form').querySelectorAll('input, textarea, select').forEach(field => {
+                        if(field.type !== 'button' && field.id !== 'contract-school-name') {
+                            field.value = '';
+                        }
+                    });
+                    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                        checkbox.checked = false;
+                    });
+                    document.getElementById('auto-fill-notice').style.display = 'none';
+                }
+            });
+
+            document.getElementById('clear-contract').addEventListener('click', function() {
+                if(confirm('هل أنت متأكد من مسح نموذج العقد؟')) {
+                    document.getElementById('contract-form').querySelectorAll('input, textarea, select').forEach(field => {
+                        if(field.type !== 'button' && field.id !== 'contract-school-name') {
+                            field.value = '';
+                        }
+                    });
+                    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                        checkbox.checked = false;
+                    });
+                    document.getElementById('auto-fill-notice').style.display = 'none';
+                }
+            });
+
+            // معاينة النماذج
+            document.getElementById('preview-interview').addEventListener('click', function() {
+                alert('سيتم فتح معاينة لنموذج المقابلة في نافذة جديدة');
+            });
+
+            document.getElementById('preview-contract').addEventListener('click', function() {
+                alert('سيتم فتح معاينة للعقد في نافذة جديدة');
+            });
+
+            // طباعة النماذج
+            document.getElementById('print-interview').addEventListener('click', function() {
+                window.print();
+            });
+
+            document.getElementById('print-contract').addEventListener('click', function() {
+                window.print();
+            });
+
+            // حفظ النماذج
+            document.getElementById('save-interview').addEventListener('click', function() {
+                if (!currentStudentId || !currentSessionId) {
+                    alert('يرجى اختيار طالب وجلسة أولاً');
+                    return;
+                }
+                
+                // جمع البيانات من النموذج
+                const sessionData = {
+                    sessionName: students[currentStudentId].sessions[currentSessionId].sessionName,
+                    sessionDate: document.getElementById('session-date').value,
+                    sessionType: document.getElementById('session-type').value,
+                    sessionNumber: document.getElementById('session-number').value,
+                    problemPerception: document.getElementById('problem-perception').value,
+                    sessionGoal: document.getElementById('session-goal').value,
+                    sessionProgress: document.getElementById('session-progress').value,
+                    counselorActions: document.getElementById('counselor-actions').value,
+                    studentResponse: document.getElementById('student-response').value,
+                    studentConcerns: document.getElementById('student-concerns').value,
+                    studentAchievements: document.getElementById('student-achievements').value,
+                    referral: document.getElementById('referral').value,
+                    targetBehavior: document.getElementById('target-behavior').value,
+                    contractConditions: document.getElementById('contract-conditions').value,
+                    rewards: document.getElementById('rewards').value,
+                    consequences: document.getElementById('consequences').value,
+                    contractDuration: document.getElementById('contract-duration').value,
+                    startDate: document.getElementById('start-date').value,
+                    endDate: document.getElementById('end-date').value
+                };
+                
+                // تحديث بيانات الجلسة
+                students[currentStudentId].sessions[currentSessionId] = sessionData;
+                
+                // حفظ البيانات في localStorage
+                saveDataToStorage(students);
+                
+                // تحديث السجل
+                updateSessionRecord(currentStudentId, currentSessionId);
+                
+                alert('تم حفظ نموذج المقابلة بنجاح');
+            });
+
+            document.getElementById('save-contract').addEventListener('click', function() {
+                if (!currentStudentId || !currentSessionId) {
+                    alert('يرجى اختيار طالب وجلسة أولاً');
+                    return;
+                }
+                
+                // جمع البيانات من النموذج
+                const sessionData = students[currentStudentId].sessions[currentSessionId];
+                sessionData.targetBehavior = document.getElementById('target-behavior').value;
+                sessionData.contractConditions = document.getElementById('contract-conditions').value;
+                sessionData.rewards = document.getElementById('rewards').value;
+                sessionData.consequences = document.getElementById('consequences').value;
+                sessionData.contractDuration = document.getElementById('contract-duration').value;
+                sessionData.startDate = document.getElementById('start-date').value;
+                sessionData.endDate = document.getElementById('end-date').value;
+                
+                // حفظ البيانات في localStorage
+                saveDataToStorage(students);
+                
+                alert('تم حفظ العقد بنجاح');
+            });
+        });
+        
+        // دالة لتعبيئة قائمة الطلاب
+        function populateStudentSelect() {
+            const select = document.getElementById('student-select');
+            select.innerHTML = '<option value="">-- اختر طالب --</option>';
+            
+            for (const studentId in students) {
+                const option = document.createElement('option');
+                option.value = studentId;
+                option.textContent = students[studentId].studentName + ' - ' + getGradeName(students[studentId].grade);
+                select.appendChild(option);
+            }
+        }
+        
+        // دالة لتعبيئة قائمة الجلسات للطالب المحدد
+        function populateSessionSelect(studentId) {
+            const select = document.getElementById('session-select');
+            select.innerHTML = '<option value="">-- اختر جلسة --</option>';
+            
+            const student = students[studentId];
+            for (const sessionId in student.sessions) {
+                const option = document.createElement('option');
+                option.value = sessionId;
+                option.textContent = student.sessions[sessionId].sessionName;
+                select.appendChild(option);
+            }
+        }
+        
+        // دالة لتعبيئة سجل المقابلات
+        function populateCaseRecords() {
+            const recordsTable = document.getElementById('case-records');
+            recordsTable.innerHTML = '';
+            
+            let recordNumber = 1;
+            for (const studentId in students) {
+                const student = students[studentId];
+                for (const sessionId in student.sessions) {
+                    const session = student.sessions[sessionId];
+                    
+                    const newRow = document.createElement('tr');
+                    newRow.setAttribute('data-student-id', studentId);
+                    newRow.setAttribute('data-session-id', sessionId);
+                    newRow.innerHTML = `
+                        <td><button class="delete-btn" data-student-id="${studentId}" data-session-id="${sessionId}">حذف</button></td>
+                        <td></td>
+                        <td>1. خلاصة المشكلة: ${session.problemPerception.substring(0, 100)}...<br>2. أثر المشكلة على المسترشد: تأثير على الأداء الدراسي<br>3. الإجراء الإرشادي: ${session.counselorActions.substring(0, 100)}...</td>
+                        <td>مرشد الصف</td>
+                        <td>${session.sessionType}</td>
+                        <td>${session.sessionDate}</td>
+                        <td>${getGradeName(student.grade)} / أ</td>
+                        <td>${student.studentName}</td>
+                        <td>${recordNumber}</td>
+                    `;
+                    
+                    recordsTable.appendChild(newRow);
+                    recordNumber++;
+                }
+            }
+        }
+        
+        // دالة لتعبيئة النماذج ببيانات الجلسة
+        function fillFormWithSessionData(sessionData) {
+            // تعبئة نموذج المقابلة
+            document.getElementById('student-name').value = students[currentStudentId].studentName;
+            document.getElementById('student-grade').value = students[currentStudentId].grade;
+            document.getElementById('session-date').value = sessionData.sessionDate;
+            document.getElementById('session-number').value = sessionData.sessionNumber;
+            document.getElementById('session-type').value = sessionData.sessionType;
+            document.getElementById('problem-perception').value = sessionData.problemPerception;
+            document.getElementById('session-goal').value = sessionData.sessionGoal;
+            document.getElementById('session-progress').value = sessionData.sessionProgress;
+            document.getElementById('counselor-actions').value = sessionData.counselorActions;
+            document.getElementById('student-response').value = sessionData.studentResponse;
+            document.getElementById('student-concerns').value = sessionData.studentConcerns;
+            document.getElementById('student-achievements').value = sessionData.studentAchievements;
+            
+            // تعبئة متابعة المتابعة
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            if (sessionData.followUp) {
+                sessionData.followUp.forEach(item => {
+                    if (item === "مع الطالب") document.getElementById('follow1').checked = true;
+                    if (item === "مع المعلمين") document.getElementById('follow2').checked = true;
+                    if (item === "مع الأهل") document.getElementById('follow3').checked = true;
+                    if (item === "مع طلبة آخرين") document.getElementById('follow4').checked = true;
+                    if (item === "مع جهات أخرى") document.getElementById('follow5').checked = true;
+                });
+            }
+            
+            document.getElementById('referral').value = sessionData.referral;
+            
+            // تعبئة نموذج العقد
+            document.getElementById('contract-student-name').value = students[currentStudentId].studentName;
+            document.getElementById('contract-grade').value = students[currentStudentId].grade;
+            document.getElementById('target-behavior').value = sessionData.targetBehavior;
+            document.getElementById('contract-conditions').value = sessionData.contractConditions;
+            document.getElementById('rewards').value = sessionData.rewards;
+            document.getElementById('consequences').value = sessionData.consequences;
+            document.getElementById('contract-duration').value = sessionData.contractDuration;
+            document.getElementById('start-date').value = sessionData.startDate;
+            document.getElementById('end-date').value = sessionData.endDate;
+            
+            // تحديد المراقبين (نختار المرشد كافتراضي)
+            document.getElementById('monitor2').checked = true;
+        }
+        
+        // دالة للتحقق من وجود الجلسة في السجل
+        function isSessionInRecord(studentId, sessionId) {
+            return document.querySelector(`tr[data-student-id="${studentId}"][data-session-id="${sessionId}"]`) !== null;
+        }
+        
+        // دالة لإضافة الجلسة إلى السجل
+        function addSessionToRecord(studentId, sessionId) {
+            const recordsTable = document.getElementById('case-records');
+            const student = students[studentId];
+            const session = student.sessions[sessionId];
+            
+            // إنشاء سجل جديد
+            const newRow = document.createElement('tr');
+            newRow.setAttribute('data-student-id', studentId);
+            newRow.setAttribute('data-session-id', sessionId);
+            newRow.innerHTML = `
+                <td><button class="delete-btn" data-student-id="${studentId}" data-session-id="${sessionId}">حذف</button></td>
+                <td></td>
+                <td>1. خلاصة المشكلة: ${session.problemPerception.substring(0, 100)}...<br>2. أثر المشكلة على المسترشد: تأثير على الأداء الدراسي<br>3. الإجراء الإرشادي: ${session.counselorActions.substring(0, 100)}...</td>
+                <td>مرشد الصف</td>
+                <td>${session.sessionType}</td>
+                <td>${session.sessionDate}</td>
+                <td>${getGradeName(student.grade)} / أ</td>
+                <td>${student.studentName}</td>
+                <td>${recordsTable.children.length + 1}</td>
+            `;
+            
+            // إضافة السجل الجديد في بداية الجدول
+            recordsTable.insertBefore(newRow, recordsTable.firstChild);
+            
+            // تحديث أرقام الحالات
+            updateRecordNumbers();
+        }
+        
+        // دالة للحصول على اسم الصف
+        function getGradeName(gradeValue) {
+            const gradeNames = {
+                '1': 'الأول',
+                '2': 'الثاني',
+                '3': 'الثالث',
+                '4': 'الرابع',
+                '5': 'الخامس',
+                '6': 'السادس',
+                '7': 'السابع',
+                '8': 'الثامن',
+                '9': 'التاسع',
+                '10': 'العاشر'
+            };
+            return gradeNames[gradeValue] || gradeValue;
+        }
+        
+        // دالة لتحديث أرقام الحالات في السجل
+        function updateRecordNumbers() {
+            const records = document.querySelectorAll('#case-records tr');
+            records.forEach((row, index) => {
+                row.cells[8].textContent = index + 1;
+            });
+        }
+        
+        // دالة لحذف الجلسة
+        function deleteSession(studentId, sessionId) {
+            // حذف من القائمة المنسدلة
+            const sessionSelect = document.getElementById('session-select');
+            const sessionOption = sessionSelect.querySelector(`option[value="${sessionId}"]`);
+            if (sessionOption) {
+                sessionOption.remove();
+            }
+            
+            // حذف من قاعدة البيانات
+            delete students[studentId].sessions[sessionId];
+            
+            // حفظ البيانات في localStorage
+            saveDataToStorage(students);
+            
+            // حذف من السجل
+            const recordRow = document.querySelector(`tr[data-student-id="${studentId}"][data-session-id="${sessionId}"]`);
+            if (recordRow) {
+                recordRow.remove();
+            }
+            
+            // تحديث أرقام الحالات
+            updateRecordNumbers();
+            
+            alert('تم حذف الجلسة بنجاح');
+        }
+        
+        // دالة لحذف الطالب
+        function deleteStudent(studentId) {
+            // حذف من القائمة المنسدلة
+            const studentSelect = document.getElementById('student-select');
+            const studentOption = studentSelect.querySelector(`option[value="${studentId}"]`);
+            if (studentOption) {
+                studentOption.remove();
+            }
+            
+            // حذف من قاعدة البيانات
+            delete students[studentId];
+            
+            // حفظ البيانات في localStorage
+            saveDataToStorage(students);
+            
+            // حذف من السجل
+            const recordRows = document.querySelectorAll(`tr[data-student-id="${studentId}"]`);
+            recordRows.forEach(row => {
+                row.remove();
+            });
+            
+            // تحديث أرقام الحالات
+            updateRecordNumbers();
+            
+            // إعادة تعيين المتغيرات
+            currentStudentId = null;
+            currentSessionId = null;
+            
+            // إخفاء الأقسام
+            document.getElementById('session-selector').style.display = 'none';
+            document.getElementById('delete-student').style.display = 'none';
+            document.getElementById('session-info').style.display = 'none';
+            document.getElementById('auto-fill-notice').style.display = 'none';
+            
+            // إعادة تعيين النماذج
+            document.getElementById('interview-form').querySelectorAll('input, textarea, select').forEach(field => {
+                if(field.type !== 'button' && field.id !== 'contract-school-name') {
+                    field.value = '';
+                }
+            });
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            alert('تم حذف الطالب وجميع جلساته بنجاح');
+        }
+        
+        // دالة لتبديل أزرار التحرير في القائمة المنسدلة
+        function toggleEditButtons() {
+            const select = document.getElementById('student-select');
+            const options = select.querySelectorAll('option');
+            
+            options.forEach(option => {
+                if (option.value && editMode) {
+                    if (!option.querySelector('.option-actions')) {
+                        const actionsDiv = document.createElement('div');
+                        actionsDiv.className = 'option-actions';
+                        
+                        const editBtn = document.createElement('button');
+                        editBtn.className = 'option-btn edit-option';
+                        editBtn.textContent = 'تعديل';
+                        editBtn.setAttribute('data-student-id', option.value);
+                        
+                        const deleteBtn = document.createElement('button');
+                        deleteBtn.className = 'option-btn delete-option';
+                        deleteBtn.textContent = 'حذف';
+                        deleteBtn.setAttribute('data-student-id', option.value);
+                        
+                        actionsDiv.appendChild(editBtn);
+                        actionsDiv.appendChild(deleteBtn);
+                        
+                        option.textContent = ' ' + option.textContent;
+                        option.appendChild(actionsDiv);
+                    }
+                } else {
+                    const actionsDiv = option.querySelector('.option-actions');
+                    if (actionsDiv) {
+                        option.removeChild(actionsDiv);
+                        option.textContent = option.textContent.trim();
+                    }
+                }
+            });
+        }
+        
+        // دالة لفتح نافذة تحرير الطالب
+        function openEditStudentModal(studentId) {
+            editingStudentId = studentId;
+            const student = students[studentId];
+            
+            document.getElementById('edit-student-name').value = student.studentName;
+            document.getElementById('edit-student-grade').value = student.grade;
+            document.getElementById('edit-student-description').value = student.description;
+            
+            document.getElementById('edit-student-modal').style.display = 'block';
+        }
+        
+        // دالة لتحديث السجل بعد التعديل
+        function updateStudentRecord(studentId) {
+            const student = students[studentId];
+            const recordRows = document.querySelectorAll(`tr[data-student-id="${studentId}"]`);
+            
+            recordRows.forEach(row => {
+                row.cells[6].textContent = student.studentName;
+            });
+        }
+        
+        // دالة لتحديث سجل الجلسة بعد التعديل
+        function updateSessionRecord(studentId, sessionId) {
+            const student = students[studentId];
+            const session = student.sessions[sessionId];
+            const recordRow = document.querySelector(`tr[data-student-id="${studentId}"][data-session-id="${sessionId}"]`);
+            
+            if (recordRow) {
+                recordRow.cells[2].innerHTML = `1. خلاصة المشكلة: ${session.problemPerception.substring(0, 100)}...<br>2. أثر المشكلة على المسترشد: تأثير على الأداء الدراسي<br>3. الإجراء الإرشادي: ${session.counselorActions.substring(0, 100)}...`;
+                recordRow.cells[4].textContent = session.sessionType;
+                recordRow.cells[5].textContent = session.sessionDate;
+            }
+        }
+    </script>
+</body>
+</html>
